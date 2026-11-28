@@ -36,7 +36,6 @@ module Invidious::Routes::Watch
     user = env.get?("user").try &.as(User)
     if user
       subscriptions = user.subscriptions
-      watched = user.watched
       notifications = user.notifications
     end
     subscriptions ||= [] of String
@@ -67,10 +66,6 @@ module Invidious::Routes::Watch
       params.annotations = true
     end
     env.params.query.delete_all("iv_load_policy")
-
-    if watched && preferences.watch_history
-      Invidious::Database::Users.mark_watched(user.as(User), id)
-    end
 
     if CONFIG.enable_user_notifications && notifications && notifications.includes? id
       Invidious::Database::Users.remove_notification(user.as(User), id)
@@ -238,7 +233,10 @@ module Invidious::Routes::Watch
 
     changed = false
     case action = env.params.query["action"]?
-    when "mark_watched"
+    when "mark_watched", "complete_playback"
+      if action == "complete_playback" && !user.preferences.watch_history
+        return Errors.error_json(403, "Watch history is disabled")
+      end
       changed = Invidious::Database::Users.mark_watched(user, id, only_if_new: true).rows_affected > 0
     when "mark_unwatched"
       Invidious::Database::Users.mark_unwatched(user, id)
@@ -247,7 +245,7 @@ module Invidious::Routes::Watch
     end
 
     if redirect
-      notice = action == "mark_watched" ? "feedback_watched" : "feedback_unwatched"
+      notice = action == "mark_unwatched" ? "feedback_unwatched" : "feedback_watched"
       Invidious::User::Cookies.set_feedback(env, notice)
       env.redirect referer
     else

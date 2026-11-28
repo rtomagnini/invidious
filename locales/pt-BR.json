@@ -529,6 +529,7 @@
     "Video unavailable": "Vídeo indisponível",
     "videoinfo_started_streaming_x_ago": "Iniciou a transmissão a `x`",
     "search_filters_title": "Filtro",
+    "preferences_watch_history_description": "Os vídeos são marcados como assistidos após você reproduzir pelo menos 90%. Você também pode marcá-los manualmente.",
     "preferences_watch_history_label": "Ativar histórico de reprodução: ",
     "search_message_no_results": "Nenhum resultado encontrado.",
     "search_message_change_filters_or_query": "Tente ampliar sua consulta de pesquisa e/ou alterar os filtros.",

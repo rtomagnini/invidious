@@ -362,4 +362,11 @@
 </main>
 
 <script src="/js/comments.js?v=<%= ASSET_COMMIT %>"></script>
+<% if user && preferences.watch_history && !user.watched.includes?(id) && !video.live_now && video.length_seconds > 0 %>
+    <% progress_scope = OpenSSL::HMAC.hexdigest(:sha256, HMAC_KEY, "watch-progress:#{user.email}") if params.save_player_pos %>
+    <span id="watch-progress" hidden
+          data-csrf-token="<%= HTML.escape(env.get?("csrf_token").try &.as(String) || "") %>"
+          data-storage-key="<%= "iv-watch-progress-#{progress_scope}" if progress_scope %>"></span>
+    <script src="/js/watch-progress.js?v=<%= ASSET_COMMIT %>"></script>
+<% end %>
 <script src="/js/watch.js?v=<%= ASSET_COMMIT %>"></script>

@@ -123,7 +123,8 @@
 
                     <div class="pref-row">
                         <label for="watch_history"><%= I18n.translate(locale, "preferences_watch_history_label") %></label>
-                        <input name="watch_history" id="watch_history" type="checkbox" class="site-switch" <% if preferences.watch_history %>checked<% end %>>
+                        <input name="watch_history" id="watch_history" type="checkbox" class="site-switch" aria-describedby="watch-history-description" <% if preferences.watch_history %>checked<% end %>>
+                        <p class="pref-description" id="watch-history-description"><%= I18n.translate(locale, "preferences_watch_history_description") %></p>
                     </div>
 
                     <div class="pref-row">

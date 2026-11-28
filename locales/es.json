@@ -551,6 +551,7 @@
     "Korean (auto-generated)": "Coreano (generados automáticamente)",
     "Spanish (Mexico)": "Español (México)",
     "Spanish (auto-generated)": "Español (generados automáticamente)",
+    "preferences_watch_history_description": "Los vídeos se marcan como vistos al reproducir al menos el 90 %. También puedes marcarlos manualmente.",
     "preferences_watch_history_label": "Habilitar historial de reproducciones: ",
     "search_message_no_results": "No se han encontrado resultados.",
     "search_message_change_filters_or_query": "Pruebe ampliar la consulta de búsqueda y/o a cambiar los filtros.",

@@ -114,15 +114,21 @@ module Invidious::Channels::Livestreams
     return unless details && details["videoId"]? == id && details["channelId"]? == ucid
 
     live_content = details["isLiveContent"]?.try(&.as_bool?)
+    is_live = details["isLive"]? == true
+    is_upcoming = details["isUpcoming"]? == true
     playability = player["playabilityStatus"]?
     status = playability.try(&.["status"]?)
     return false if status == "OK" && live_content == false
 
-    # YouTube also sets isLiveContent on premieres. Require the offline
-    # livestream slate and zero duration rather than the date or live flag alone.
-    return unless live_content == true && details["isUpcoming"]? == true && details["lengthSeconds"]? == "0"
+    # YouTube also sets isLiveContent on premieres. Require zero duration and
+    # exclude premieres before trusting the explicit live broadcast flag.
+    return unless live_content == true && details["lengthSeconds"]? == "0"
     return if details["isPremiere"]? == true || playability.try(&.["isPremiere"]?) == true
+    return true if is_live
+    return unless is_upcoming
 
+    # Older scheduled pages may omit videoDetails.isLive. In that case, only
+    # classify them when YouTube exposes the scheduled livestream offline slate.
     slate = playability.try &.dig?("liveStreamability", "liveStreamabilityRenderer", "offlineSlate", "liveStreamOfflineSlateRenderer")
     true if status == "LIVE_STREAM_OFFLINE" && slate
   end
